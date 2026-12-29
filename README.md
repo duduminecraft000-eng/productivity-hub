@@ -1,33 +1,43 @@
 # Productivity Hub
 
-A simple, responsive personal productivity dashboard built with vanilla HTML, CSS, and JavaScript.
+A minimalist personal productivity workspace for tasks, habits, goals, projects, and calendar planning.
 
-## Features
+## Version 2.0
 
-- Add, complete, and delete tasks
-- Track daily habits
-- View a simple daily completion summary
-- Use a 25-minute focus timer
-- Save a daily intention
-- Persist data in the browser with `localStorage`
-- Responsive layout for desktop and mobile
+### Features
+- Overview dashboard with daily progress
+- Task manager with priority and completion status
+- Monthly calendar view
+- Daily habit checklist
+- Goals with adjustable progress
+- Projects with simple status tracking
+- Local browser storage (no account or backend required)
+- Responsive layout for mobile and desktop
 
 ## Run locally
+Open `index.html` in a modern browser. No build step or dependencies are required.
 
-No installation or build tools are required.
+## Deploy with GitHub Pages
+1. Push the files to the `main` branch.
+2. Open repository **Settings → Pages**.
+3. Select **Deploy from a branch**, branch `main`, folder `/ (root)`.
+4. Save and wait for deployment.
 
-1. Download or clone this repository.
-2. Open `index.html` in a modern web browser.
-3. Add tasks and habits to try the dashboard.
+## Data and privacy
+This prototype stores information in the browser's `localStorage`. Data is not synced between devices and may be lost if browser storage is cleared.
 
 ## Project status
+This is an early open-source prototype. Contributions, bug reports, and feature suggestions are welcome.
 
-Early prototype. The project is open to feedback and contributions. Planned improvements include task categories, editable items, weekly habit history, accessibility refinements, and automated tests.
+## Roadmap
+- Date-aware tasks and calendar events
+- Edit and recurring tasks
+- Weekly and monthly habit history
+- Export/import and optional cloud sync
+- Accessibility improvements and automated tests
 
 ## Contributing
-
-Issues and pull requests are welcome. For substantial changes, open an issue first to discuss the proposal.
+Please open an issue to discuss significant changes before submitting a pull request.
 
 ## License
-
-This project is licensed under the MIT License. See `LICENSE`.
+MIT
