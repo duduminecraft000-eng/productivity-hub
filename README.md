@@ -25,6 +25,8 @@ The project focuses on simplicity, usability, and a clean interface, providing e
 
 # Preview
 
+![Productivity Hub Dashboard](productivity-hub-preview.png)
+
 Visit the live application:
 
 [**Open Productivity Hub**](https://duduminecraft000-eng.github.io/productivity-hub/)
