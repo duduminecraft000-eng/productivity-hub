@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Productivity Hub — organize tarefas, hábitos e foco em um só lugar.">
+  <title>Productivity Hub</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --text: #182033;
+      --muted: #697386;
+      --line: #e6eaf1;
+      --accent: #5b67e8;
+      --accent-dark: #4652d4;
+      --green: #16845b;
+      --shadow: 0 12px 32px rgba(28, 39, 70, .07);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); }
+    .shell { max-width: 1120px; margin: 0 auto; padding: 34px 22px 56px; }
+    header { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 30px; }
+    .brand { display: flex; align-items: center; gap: 11px; font-weight: 800; font-size: 1.12rem; letter-spacing: -.03em; }
+    .logo { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; color: white; background: var(--accent); font-size: 1.15rem; }
+    .date { color: var(--muted); font-size: .9rem; }
+    .intro { margin-bottom: 24px; }
+    .eyebrow { color: var(--accent); text-transform: uppercase; letter-spacing: .12em; font-weight: 800; font-size: .72rem; }
+    h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); letter-spacing: -.055em; margin: 8px 0 7px; }
+    .intro p { color: var(--muted); margin: 0; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 24px 0; }
+    .stat, .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); }
+    .stat { padding: 18px 20px; }
+    .stat-label { color: var(--muted); font-size: .83rem; }
+    .stat-value { font-size: 1.8rem; font-weight: 800; letter-spacing: -.04em; margin-top: 7px; }
+    .layout { display: grid; grid-template-columns: 1.15fr .85fr; gap: 18px; align-items: start; }
+    .panel { padding: 21px; margin-bottom: 18px; }
+    .panel-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+    h2 { margin: 0; font-size: 1.05rem; letter-spacing: -.025em; }
+    .sub { color: var(--muted); font-size: .82rem; margin-top: 4px; }
+    form { display: flex; gap: 8px; }
+    input { min-width: 0; width: 100%; border: 1px solid var(--line); background: #fbfcff; border-radius: 11px; padding: 11px 12px; color: var(--text); font: inherit; outline: none; }
+    input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(91,103,232,.12); }
+    button { border: 0; border-radius: 11px; padding: 11px 15px; background: var(--accent); color: white; font: inherit; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    button:hover { background: var(--accent-dark); }
+    .task-list, .habit-list { list-style: none; padding: 0; margin: 14px 0 0; }
+    .task, .habit { display: flex; align-items: center; gap: 10px; padding: 12px 2px; border-bottom: 1px solid var(--line); }
+    .task:last-child, .habit:last-child { border-bottom: 0; }
+    .task label { flex: 1; overflow-wrap: anywhere; cursor: pointer; }
+    .task.done label { color: #929aaa; text-decoration: line-through; }
+    .task input[type="checkbox"], .habit input[type="checkbox"] { width: 17px; height: 17px; accent-color: var(--green); flex: 0 0 auto; }
+    .delete { padding: 5px 8px; background: transparent; color: #929aaa; font-size: 1rem; }
+    .delete:hover { background: #f1f3f8; color: #c04444; }
+    .habit label { flex: 1; cursor: pointer; }
+    .habit small { color: var(--muted); }
+    .focus-box { padding: 18px; border-radius: 14px; background: #f0f2ff; }
+    .focus-time { font-size: 2.4rem; font-weight: 800; letter-spacing: -.05em; text-align: center; margin: 12px 0; font-variant-numeric: tabular-nums; }
+    .focus-actions { display: flex; justify-content: center; gap: 8px; }
+    .secondary { background: #e1e5ff; color: #3f49bd; }
+    .secondary:hover { background: #d4d9ff; }
+    .progress-track { height: 8px; border-radius: 99px; background: #edf0f5; overflow: hidden; margin-top: 12px; }
+    .progress-fill { height: 100%; background: var(--green); width: 0%; transition: width .2s; }
+    .empty { color: var(--muted); text-align: center; padding: 18px 4px; font-size: .9rem; }
+    footer { text-align: center; color: var(--muted); font-size: .78rem; margin-top: 24px; }
+    @media (max-width: 760px) {
+      .shell { padding: 24px 15px 40px; }
+      .stats { gap: 9px; }
+      .stat { padding: 14px; }
+      .stat-value { font-size: 1.45rem; }
+      .layout { grid-template-columns: 1fr; gap: 0; }
+      header { align-items: flex-start; flex-direction: column; }
+    }
+    @media (max-width: 420px) {
+      form { flex-direction: column; }
+      .stats { grid-template-columns: 1fr 1fr; }
+      .stats .stat:last-child { grid-column: 1 / -1; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div class="brand"><span class="logo">✦</span> Productivity Hub</div>
+      <div class="date" id="today"></div>
+    </header>
+
+    <section class="intro">
+      <div class="eyebrow">Seu espaço de organização</div>
+      <h1>Um passo de cada vez.</h1>
+      <p>Organize o que importa, acompanhe seus hábitos e reserve um tempo para focar.</p>
+    </section>
+
+    <section class="stats" aria-label="Resumo do dia">
+      <article class="stat"><div class="stat-label">Tarefas concluídas</div><div class="stat-value" id="taskStat">0/0</div></article>
+      <article class="stat"><div class="stat-label">Hábitos de hoje</div><div class="stat-value" id="habitStat">0/0</div></article>
+      <article class="stat"><div class="stat-label">Progresso diário</div><div class="stat-value" id="progressStat">0%</div></article>
+    </section>
+
+    <div class="layout">
+      <section>
+        <article class="panel">
+          <div class="panel-head"><div><h2>Minhas tarefas</h2><div class="sub">Transforme planos em próximas ações.</div></div></div>
+          <form id="taskForm">
+            <input id="taskInput" maxlength="100" placeholder="Ex.: Estudar matemática por 30 min" aria-label="Nova tarefa" required>
+            <button type="submit">Adicionar</button>
+          </form>
+          <ul class="task-list" id="taskList"></ul>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head"><div><h2>Hábitos</h2><div class="sub">Pequenas ações, feitas com consistência.</div></div></div>
+          <form id="habitForm">
+            <input id="habitInput" maxlength="70" placeholder="Ex.: Ler por 20 minutos" aria-label="Novo hábito" required>
+            <button type="submit">Adicionar</button>
+          </form>
+          <ul class="habit-list" id="habitList"></ul>
+        </article>
+      </section>
+
+      <aside>
+        <article class="panel">
+          <div class="panel-head"><div><h2>Sessão de foco</h2><div class="sub">Um bloco de concentração sem distrações.</div></div></div>
+          <div class="focus-box">
+            <div class="sub" style="text-align:center">Pomodoro · 25 minutos</div>
+            <div class="focus-time" id="timer">25:00</div>
+            <div class="focus-actions">
+              <button id="startTimer">Começar</button>
+              <button class="secondary" id="resetTimer">Reiniciar</button>
+            </div>
+          </div>
+        </article>
+        <article class="panel">
+          <div class="panel-head"><div><h2>Intenção do dia</h2><div class="sub">Qual é a prioridade mais importante hoje?</div></div></div>
+          <input id="intention" maxlength="140" placeholder="Hoje, o mais importante é..." aria-label="Intenção do dia">
+          <div class="sub">Salva automaticamente neste dispositivo.</div>
+        </article>
+      </aside>
+    </div>
+    <footer>Productivity Hub · Projeto open source em construção.</footer>
+  </main>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const read = (key, fallback) => {
+      try { const value = JSON.parse(localStorage.getItem(key)); return value ?? fallback; }
+      catch { return fallback; }
+    };
+    let tasks = read("ph_tasks", []);
+    let habits = read("ph_habits", []);
+    let timerSeconds = 25 * 60;
+    let timerHandle = null;
+
+    $("today").textContent = new Intl.DateTimeFormat("pt-BR", {
+      weekday: "long", day: "numeric", month: "long"
+    }).format(new Date());
+
+    function save() {
+      localStorage.setItem("ph_tasks", JSON.stringify(tasks));
+      localStorage.setItem("ph_habits", JSON.stringify(habits));
+      render();
+    }
+    function render() {
+      const taskList = $("taskList");
+      taskList.innerHTML = "";
+      if (!tasks.length) taskList.innerHTML = '<li class="empty">Nenhuma tarefa por enquanto. Adicione a primeira!</li>';
+      tasks.forEach((task, index) => {
+        const li = document.createElement("li");
+        li.className = "task" + (task.done ? " done" : "");
+        const check = document.createElement("input");
+        check.type = "checkbox"; check.checked = task.done; check.setAttribute("aria-label", "Concluir " + task.text);
+        check.addEventListener("change", () => { tasks[index].done = check.checked; save(); });
+        const label = document.createElement("label"); label.textContent = task.text;
+        label.addEventListener("click", () => { tasks[index].done = !tasks[index].done; save(); });
+        const del = document.createElement("button"); del.className = "delete"; del.textContent = "×"; del.setAttribute("aria-label", "Excluir tarefa");
+        del.addEventListener("click", () => { tasks.splice(index, 1); save(); });
+        li.append(check, label, del); taskList.append(li);
+      });
+
+      const habitList = $("habitList");
+      habitList.innerHTML = "";
+      if (!habits.length) habitList.innerHTML = '<li class="empty">Adicione hábitos que deseja acompanhar.</li>';
+      habits.forEach((habit, index) => {
+        const li = document.createElement("li"); li.className = "habit";
+        const check = document.createElement("input"); check.type = "checkbox"; check.checked = habit.done;
+        check.setAttribute("aria-label", "Marcar hábito " + habit.text);
+        check.addEventListener("change", () => { habits[index].done = check.checked; save(); });
+        const label = document.createElement("label"); label.textContent = habit.text;
+        const del = document.createElement("button"); del.className = "delete"; del.textContent = "×"; del.setAttribute("aria-label", "Excluir hábito");
+        del.addEventListener("click", () => { habits.splice(index, 1); save(); });
+        li.append(check, label, del); habitList.append(li);
+      });
+
+      const doneTasks = tasks.filter(t => t.done).length;
+      const doneHabits = habits.filter(h => h.done).length;
+      const total = tasks.length + habits.length;
+      const done = doneTasks + doneHabits;
+      $("taskStat").textContent = `${doneTasks}/${tasks.length}`;
+      $("habitStat").textContent = `${doneHabits}/${habits.length}`;
+      $("progressStat").textContent = `${total ? Math.round(done / total * 100) : 0}%`;
+    }
+    $("taskForm").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const text = $("taskInput").value.trim();
+      if (!text) return;
+      tasks.push({ text, done: false }); $("taskInput").value = ""; save();
+    });
+    $("habitForm").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const text = $("habitInput").value.trim();
+      if (!text) return;
+      habits.push({ text, done: false }); $("habitInput").value = ""; save();
+    });
+    $("intention").value = localStorage.getItem("ph_intention") || "";
+    $("intention").addEventListener("input", () => localStorage.setItem("ph_intention", $("intention").value));
+
+    function updateTimer() {
+      $("timer").textContent = `${String(Math.floor(timerSeconds / 60)).padStart(2, "0")}:${String(timerSeconds % 60).padStart(2, "0")}`;
+    }
+    $("startTimer").addEventListener("click", () => {
+      if (timerHandle) {
+        clearInterval(timerHandle); timerHandle = null; $("startTimer").textContent = "Continuar"; return;
+      }
+      $("startTimer").textContent = "Pausar";
+      timerHandle = setInterval(() => {
+        if (timerSeconds > 0) { timerSeconds--; updateTimer(); }
+        else {
+          clearInterval(timerHandle); timerHandle = null; $("startTimer").textContent = "Começar";
+          alert("Sessão concluída! Faça uma pausa.");
+        }
+      }, 1000);
+    });
+    $("resetTimer").addEventListener("click", () => {
+      if (timerHandle) clearInterval(timerHandle);
+      timerHandle = null; timerSeconds = 25 * 60; $("startTimer").textContent = "Começar"; updateTimer();
+    });
+    render();
+  </script>
+</body>
+</html>
